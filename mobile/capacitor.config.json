@@ -1,0 +1,15 @@
+{
+  "appId": "app.fiksa.mobile",
+  "appName": "FIKSA",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#121212"
+  },
+  "loggingBehavior": "none",
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}

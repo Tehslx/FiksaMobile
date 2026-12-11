@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from fiksa-brand/svg/maskable-dark-v2.svg: the maskable tile over the
+     72dp an adaptive icon shows of its 108dp layer. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:tileMode="clamp"
+                android:startX="54" android:startY="18" android:endX="54" android:endY="90">
+                <item android:offset="0" android:color="#FF1A1D20" />
+                <item android:offset="0.0625" android:color="#FF191C1F" />
+                <item android:offset="0.125" android:color="#FF181A1E" />
+                <item android:offset="0.1875" android:color="#FF17191C" />
+                <item android:offset="0.25" android:color="#FF15181B" />
+                <item android:offset="0.3125" android:color="#FF15171A" />
+                <item android:offset="0.375" android:color="#FF131518" />
+                <item android:offset="0.4375" android:color="#FF131518" />
+                <item android:offset="0.5" android:color="#FF121417" />
+                <item android:offset="0.5625" android:color="#FF121416" />
+                <item android:offset="0.625" android:color="#FF111316" />
+                <item android:offset="0.6875" android:color="#FF111315" />
+                <item android:offset="0.75" android:color="#FF101215" />
+                <item android:offset="0.8125" android:color="#FF101215" />
+                <item android:offset="0.875" android:color="#FF101214" />
+                <item android:offset="0.9375" android:color="#FF101114" />
+                <item android:offset="1" android:color="#FF0F1113" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

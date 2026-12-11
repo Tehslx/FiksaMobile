@@ -1,0 +1,161 @@
+/* The palette — the ONE definition of the app's colours.
+ *
+ * Shared because there are two windows: the player and the screenshot editor
+ * (overlay.html, its own Vite entry). The editor used to carry a hardcoded dark
+ * palette of its own, which meant it stayed dark while the app was light and
+ * drifted every time a token here changed. Both entries now import this file.
+ *
+ * `data-theme` is set by src/theme.js in the player and, for the editor, once at
+ * mount from the same stored preference.
+ */
+
+/* The UI typeface, bundled rather than linked: the app runs from file:// and is
+   expected to work offline, so a webfont CDN would just fall back to Segoe UI on
+   every machine. Imported here because this file is the one BOTH windows load. */
+@import "@fontsource-variable/inter/index.css";
+
+/* Palette lifted 1:1 from the reference launcher (launcher/state.h):
+   dark — content #121212, sidebar #0c0c0c, cards #181818, text #e0e0e0,
+   borders/hovers = white at 5-8% alpha (hairlines, not solid gray outlines). */
+:root, [data-theme="dark"] {
+  --bg: #121212; --bg2: #0c0c0c; --bg3: #181818;
+  /* Monochrome. The accent used to be orange because the brand mark was orange;
+     the mark is a white knob on a dark tile now (fiksa-brand), so there is no
+     hue left for the accent to be the product of, and inventing one would make
+     the player argue with its own icon. This is the launcher's palette extended
+     into the player: --accent is the graphic accent (playhead, clip frame,
+     active states), --accent-strong is the filled-button ground, and they are
+     the same two values --sh-cta-bg / --sh-cta-hov already use over there.
+     --accent-fg is what sits ON a filled accent and must be near-black here.
+     Deliberately a step off pure white so `hover` still has somewhere to go. */
+  --accent: #f5f5f5; --accent-hov: #ffffff; --accent-strong: #ffffff;
+  --accent-fg: #111111;
+  --accent-soft: rgba(255,255,255,.10); --accent-soft-br: rgba(255,255,255,.30);
+  --accent2: #ffffff;
+  --text: #e0e0e0; --text2: #888888; --text3: #555555;
+  --border: rgba(255,255,255,.07); --success: #4caf50; --danger: #ff4d4d;
+  --radius: 4px;
+  /* One typeface for the whole app, both windows. 'Inter Variable' is the file
+     bundled by the @import above; the rest is the fallback chain for a build
+     without it (Segoe UI is what the app used before). */
+  --font-ui: 'Inter Variable', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --btn-hover: rgba(255,255,255,.05);
+  /* ── Surfaces (launcher language) ──────────────────────────────────────
+     Dialogs and popovers sit ABOVE the app background, buttons and rows one
+     step above that, each with a hairline border rather than a hard outline.
+     Radii are small and consistent — no pills. */
+  --surface: #161616;        /* dialogs, popovers, cards */
+  --surface-2: #1e1e1e;      /* buttons, inner rows, chips */
+  --surface-3: #282828;      /* their hover */
+  --surface-br: rgba(255,255,255,.09);
+  --surface-br-hov: rgba(255,255,255,.17);
+  --sep: rgba(255,255,255,.06);
+  --field-bg: #0d0d0d; --field-br: #242424; --field-br-focus: rgba(255,255,255,.42);
+  /* Selected text. Left to itself it is painted by the OS — the Windows
+     highlight blue, the one colour on screen that answers to no theme and
+     the reason a selected address looked like it had been pasted in from
+     another application. Inverted instead: light ground, dark glyphs, which
+     is the same pair the launcher already fills its primary buttons with
+     (--sh-accent / --sh-accent-fg in shell/shell.css). */
+  --select-bg: #ffffff; --select-fg: #121212;
+  --radius-btn: 8px; --radius-card: 12px;
+  --tb-hover: rgba(255,255,255,.08);
+  --player-bg: #000;
+  --tooltip-bg: #161616; --tooltip-text: #e0e0e0;
+  --sb-col: rgba(255,255,255,.25); --sb-col-active: rgba(255,255,255,.4);
+  /* ── Adaptive metrics ──────────────────────────────────────────────────
+     One place for everything that scales with the window. Every value is a
+     clamp() rather than a media query on purpose: breakpoints make the layout
+     jump mid-resize, these just glide. Vertical chrome scales with vh, sidebar
+     chrome with vw. The window can't go below 900×600 (electron-main.cjs), so
+     the lower bound of each clamp is the size used at that minimum.
+     --kw-gutter is ALSO read by fit() in App.jsx (getComputedStyle), so the
+     player window and the timeline stay in sync with it — change it only here. */
+  /* Whole pixels: the timeline sits at exactly this inset and the player window
+     is fitted inside it, so a fractional gutter would leave them 1px apart. */
+  --kw-gutter: round(clamp(12px, 1.75vh, 18px), 1px);  /* column ↔ window edge, see @property */
+  --kw-tb-h: clamp(44px, 5vh, 52px);       /* titlebar / drag strip */
+  --kw-tb-pad: clamp(8px, 1.15vh, 12px);   /* titlebar icons AND the sidebar gear */
+  --kw-lane-h: clamp(14px, 1.75vh, 18px);  /* seek lane above the strip */
+  --kw-lane-gap: clamp(6px, .8vh, 8px);
+  --kw-strip-h: clamp(44px, 5.4vh, 56px);  /* thumbnail strip */
+  /* Grows with the window, but gently: the list is a means to pick a recording,
+     not the content, so it stops well short of eating the width a 16:9 picture
+     can't use. 180px at the 900px minimum still fits a full OBS filename (needs
+     ~121px), 214px on a maximized 1920px screen. The ramp between them is the
+     span divided by that 1020px of window growth — keep the three numbers
+     consistent or the sidebar stops tracking the window evenly.
+     Rounded to whole pixels — a fractional sidebar puts the video layer on a
+     fractional x, which is what makes it twitch by 1px. */
+  --kw-sidebar: round(clamp(224px, calc(224px + (100vw - 900px) * .0333), 250px), 1px);
+}
+[data-theme="light"] {
+  --bg: #f0f0f0; --bg2: #e4e4e4; --bg3: #dcdcdc;
+  /* The dark theme's accent inverted, not dimmed: near-black on the light ground,
+     white on top of it. Same job, same contrast, opposite end. */
+  --accent: #1a1a1a; --accent-hov: #000000; --accent-strong: #111111;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(0,0,0,.07); --accent-soft-br: rgba(0,0,0,.28);
+  --accent2: #000000;
+  --text: #111111; --text2: #6e6e6e; --text3: #999999;
+  --border: rgba(0,0,0,.10); --success: #4caf50; --danger: #d32f2f;
+  --btn-hover: rgba(0,0,0,.06);
+  --tb-hover: rgba(0,0,0,.06);
+  --player-bg: #d7d7d7;
+  --tooltip-bg: #e8e8e8; --tooltip-text: #111111;
+  --sb-col: rgba(0,0,0,.3); --sb-col-active: rgba(0,0,0,.45);
+  --surface: #fbfbfb; --surface-2: #ededed; --surface-3: #e0e0e0;
+  --surface-br: rgba(0,0,0,.11);
+  --surface-br-hov: rgba(0,0,0,.22);
+  --sep: rgba(0,0,0,.08);
+  --field-bg: #ffffff; --field-br: #cfcfcf; --field-br-focus: rgba(0,0,0,.42);
+  --select-bg: #111111; --select-fg: #ffffff;
+}
+
+/* ── Accent on chrome that is dark whatever the theme is ─────────────────────
+   These do not stand on the app's surface: the overlay on top of the video, the
+   player bar over the picture, the mini player (background #000), the repair
+   chip (a 72%-black pill over the frame) and the clip strip, whose ground is
+   thumbnails. A mid-orange read on all of them AND on a light window, which is
+   why one accent used to be enough. A monochrome accent cannot: #1a1a1a on a
+   frame of dark video is nothing at all.
+
+   Redefining the tokens on the container is the whole fix — custom properties
+   inherit, so every var(--accent) inside resolves against these without a
+   single component knowing it is in the light theme. */
+[data-theme="light"] .player-overlay,
+[data-theme="light"] .yt-player-bar,
+[data-theme="light"] .mini-player,
+[data-theme="light"] .repair-chip,
+[data-theme="light"] .clip-strip {
+  --accent: #f5f5f5; --accent-hov: #ffffff; --accent-strong: #ffffff;
+  --accent-fg: #111111;
+  --accent-soft: rgba(255,255,255,.10); --accent-soft-br: rgba(255,255,255,.30);
+  --accent2: #ffffff;
+}
+
+/* The only rule in a file that is otherwise all variables, and it lives here
+   because it is a colour and because this is the one stylesheet BOTH windows
+   load — left out of the editor, its selections would still come back blue.
+
+   Unqualified on purpose: bare `::selection` means `*::selection`, so it
+   reaches the text inside <input> and <textarea> directly instead of relying
+   on the highlight inheriting down into a form control. */
+::selection { background: var(--select-bg); color: var(--select-fg); }
+
+/* Every scrollbar the app has not styled itself: thin and in the theme, never
+   the system's grey bar with arrows. Here for the same reason as ::selection,
+   every window loads this file, and unqualified for the same reason, so it
+   reaches anything that ever scrolls, including a list added later and
+   nobody remembered to give a class.
+
+   The styled ones (.recordings-list, .kw-scroll, .modal-body in App.css, the
+   language list) still win: a class in front of the pseudo-element is more
+   specific than this, so their fade-on-hover and widths are untouched. Same
+   width and colours as theirs, so a scroll area that falls back to this one
+   does not look like a different app. */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner { background-color: transparent; }
+::-webkit-scrollbar-thumb { background-color: var(--sb-col); border-radius: 2px; }
+::-webkit-scrollbar-thumb:active { background-color: var(--sb-col-active); }

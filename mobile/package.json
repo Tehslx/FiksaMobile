@@ -1,0 +1,29 @@
+{
+  "name": "fiksa-mobile",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "FIKSA для Android: тот же React и палитра, что у десктопа, в оболочке Capacitor",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "sync": "vite build && cap sync android",
+    "apk": "vite build && cap sync android && cd android && .\\gradlew.bat assembleDebug",
+    "apk:release": "vite build && cap sync android && cd android && .\\gradlew.bat assembleRelease",
+    "run": "vite build && cap sync android && cap run android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.1.1",
+    "@fontsource-variable/inter": "^5.3.0",
+    "capacitor-secure-storage-plugin": "^0.15.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.1",
+    "@vitejs/plugin-react": "^4.6.0",
+    "vite": "^7.0.4"
+  }
+}

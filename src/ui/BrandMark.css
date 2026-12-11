@@ -1,0 +1,36 @@
+/* The FIKSA mark, drawn as a MASK rather than an <svg> element.
+ *
+ * The mark is ~24 KB of traced path data (fiksa-brand traces it from the source
+ * raster rather than redrawing it, so it is hundreds of Bézier segments, not a
+ * handful of rects the way the old F badge was). Inlining that in JSX would put
+ * it in the bundle twice over — once per call site — and make every diff of
+ * App.jsx unreadable. As a mask it stays one cacheable file, and
+ * `background-color: currentColor` gives back exactly what an inline
+ * `fill="currentColor"` would have: a mark that follows the theme's text colour,
+ * white on the dark theme and near-black on the light one.
+ *
+ * The two mask files are the WHITE masters. A mask-image of type <image> is
+ * sampled by its alpha, so in principle the fill colour is irrelevant — but
+ * white is opaque and full-luminance both, which means the mark survives either
+ * reading. The black masters would vanish the moment anything sampled luminance.
+ *
+ * Size comes through a custom property, NOT an inline width/height, so a
+ * stylesheet can still resize it. The sidebar does exactly that — .logo scales
+ * the mark with a container query (see App.css) — and an inline style would
+ * out-specify that rule and pin the mark at its prop size.
+ */
+.brand-mark {
+  display: block;
+  flex: none;
+  width: var(--brand-mark-size, 18px);
+  height: var(--brand-mark-size, 18px);
+  background-color: currentColor;
+  -webkit-mask-image: var(--brand-mark-src);
+          mask-image: var(--brand-mark-src);
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+          mask-position: center;
+  -webkit-mask-size: contain;
+          mask-size: contain;
+}

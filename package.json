@@ -1,0 +1,6 @@
+{
+  "name": "fiksa-mobile-repo",
+  "private": true,
+  "description": "FIKSA для Android. Корень нужен, чтобы mobile/ и общий src/ видели одни и те же node_modules.",
+  "workspaces": ["mobile"]
+}

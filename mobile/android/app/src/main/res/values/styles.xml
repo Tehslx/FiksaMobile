@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- The dark theme background (var bg in src/ui/theme.css). The page paints its own
+         over this as soon as it loads; this is what shows before that, and behind
+         the system bars on a WebView too old for edge to edge (FiksaPlugin.setTheme). -->
+    <color name="fiksa_bg">#121212</color>
+
+    <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/fiksa_bg</item>
+    </style>
+
+    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:background">@null</item>
+        <item name="android:windowBackground">@color/fiksa_bg</item>
+    </style>
+
+    <!-- System splash (Android 12+): the FIKSA mark on the app's background, the launcher icon's
+         vector glyph, so it stays sharp at splash size. -->
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/fiksa_bg</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
+    </style>
+</resources>
