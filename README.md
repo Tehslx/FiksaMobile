@@ -15,6 +15,16 @@ FIKSA — приложение для записей игровых момент
 - Профиль: аккаунт, Premium по ключу, тема, язык (русский и английский), устройства, «О приложении».
 - Панель администратора (для админов аккаунта).
 
+## Скриншоты
+
+<p>
+  <img src="docs/screenshots/01-welcome.png" width="180" alt="Приветствие">
+  <img src="docs/screenshots/02-records.png" width="180" alt="Записи">
+  <img src="docs/screenshots/03-player.png" width="180" alt="Плеер">
+  <img src="docs/screenshots/04-editor.png" width="180" alt="Редактор">
+  <img src="docs/screenshots/05-about.png" width="180" alt="О приложении">
+</p>
+
 ## Установка
 
 1. Скачайте `app-release.apk` на странице [Releases](https://github.com/Tehslx/FiksaMobile/releases).

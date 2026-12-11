@@ -109,7 +109,7 @@ function About({ locale, onClose }) {
   useEffect(() => { CapApp.getInfo().then((i) => setVersion(i.version)).catch(() => {}); }, []);
   return (
     <Sheet onClose={onClose}>
-      <div style={{ textAlign: "center", color: "var(--fg)" }}><BrandMark size={56} /></div>
+      <div style={{ display: "flex", justifyContent: "center", color: "var(--fg)" }}><BrandMark size={56} /></div>
       <h2 className="h-md" style={{ textAlign: "center", marginTop: 12 }}>FIKSA</h2>
       {version && <div className="note" style={{ textAlign: "center" }}>{tf("mAboutVersion", locale, { v: version })}</div>}
       <div className="gap16" />
@@ -128,7 +128,7 @@ function About({ locale, onClose }) {
       </div>
       <div className="gap16" />
       <div className="box">
-        <a className="row" href={REPO} target="_blank" rel="noopener noreferrer">
+        <a className="row" href={REPO} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none", color: "inherit" }}>
           <span className="row-main row-title">{t("mAboutRepo", locale)}</span>
           <Icon name="chevron-right" className="ic-s go" />
         </a>
